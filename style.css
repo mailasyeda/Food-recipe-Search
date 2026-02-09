@@ -1,0 +1,48 @@
+.image {
+      height: 200px;
+      width: 200px;
+      border: rgb(233, 100, 144) solid;
+      margin-top: 20px;
+      padding: 2px;
+      border-radius: 10%;
+      border-width: 5px;
+    }
+
+    body {
+      background-color: rgb(243, 213, 218);
+    }
+    #mealName {
+      color: rgb(63, 31, 10);
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: antiquewhite;
+      outline: none;
+    }
+    #mealName:focus {
+      border-color: rgb(163, 5, 184);
+    }
+    #mealName:valid {
+      border-color: blueviolet;
+    }
+    button:hover {
+      background-color: palevioletred;
+    }
+    button:focus {
+      background-color: rgb(194, 204, 169);
+    }
+    button:active {
+      background-color: beige;
+    }
+    h1 {
+      background-color: rgb(228, 169, 105);
+      font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+      color: rgb(41, 41, 86);
+    }
+    h3 {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: rgb(41, 41, 86);
+      text-decoration: underline;
+    }
+    li {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="./style.css">
+  </head>
+
+  <body>
+    <h1>Food Recipe Search</h1>
+    <h3>Enter the Meal</h3>
+    <form
+      onsubmit="
+        searchMeal();
+        return false;
+      "
+    >
+      <input type="text" id="mealName" name="mealName" />
+      <button>Search</button>
+    </form>
+    <div id="meals-show"></div>
+    <script>
+      async function searchMeal() {
+        try {
+          const mealRef = document.querySelector("#mealName");
+          const meal = mealRef.value;
+          const mealsAPIRef = await fetch(
+            `https://www.themealdb.com/api/json/v1/1/search.php?s=${meal}`,
+          );
+          const datafromAPI = await mealsAPIRef.json();
+          const mealsfromAPI = datafromAPI.meals;
+          console.log(mealsfromAPI);
+          const mealsShowRef = document.querySelector("#meals-show");
+
+          mealsShowRef.innerHTML = "";
+
+          mealsfromAPI.map((ml) => {
+            mealsShowRef.innerHTML =
+              mealsShowRef.innerHTML +
+              `
+            <div>
+             <img src = "${ml.strMealThumb}" class="image">
+             <ul>
+            <h3>${ml.strMeal}</h3></li>
+             <li><h5>${ml.strIngredient1}</h5>
+              <li><h5>${ml.strIngredient2}</h5>
+             <li><h5>${ml.strIngredient3}</h5>
+             <li><h5>${ml.strIngredient4}</h5>
+             <li><h5>${ml.strIngredient5}</h5>
+             <li><h5>${ml.strIngredient6}</h5>
+             <li><h5>${ml.strIngredient7}</h5>
+             <li><h5>${ml.strIngredient8}</h5>
+             <li><h5>${ml.strIngredient9}</h5>
+              <li><h5>${ml.strIngredient10}</h5>
+              <li><h5>${ml.strIngredient11}</h5>
+              <li><h5>${ml.strIngredient12}</h5>
+              <li><h5>${ml.strIngredient13}</h5>
+              <li><h5>${ml.strIngredient14}</h5>
+              <li><h5>${ml.strIngredient15}</h5>
+              <li><h5>${ml.strIngredient16}</h5>
+              <li><h5>${ml.strIngredient17}</h5>
+              <h5>${ml.strInstructions}</h5>
+            
+              </div>
+              </ul>
+              `;
+          });
+        } catch (err) {
+          alert("something went wrong");
+        }
+      }
+    </script>
+  </body>
+</html>
